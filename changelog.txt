@@ -1,3 +1,14 @@
+[B]3.9.13[/B]
+Merge upstream changes
+Update PlayerProcessInfo for vT4:
+- display HDR10+ source alongside with DoVi if it's present
+- add DoVi dual track info
+- add DoVi L5 detection if used
+- add VP mode if used
+- add HDMI output into System section
+- add missing audio layout strings
+- add HE-AAC detection
+
 [B]3.9.12[/B]
 Merge upstream changes
 Update PlayerProcessInfo for vA14:

@@ -4,9 +4,9 @@ Icon images from iconmonstr.com see website for license terms
 
 Some additional icons from metroicon.net courtesy of Piers
 
-## Arctic Zephyr Reloaded for CPM builds
+## Arctic Zephyr Reloaded for CPM, avdvplus, p3i builds
 
-Modified version of [beatmasterRS's skin](https://github.com/beatmasterRS/skin.arctic.zephyr.mod) for [CoreELEC CPM builds](https://github.com/cpm-code/xbmc).
+Modified version of [beatmasterRS's skin](https://github.com/beatmasterRS/skin.arctic.zephyr.mod) for CoreELEC [CPM](https://github.com/cpm-code/xbmc), [avdvplus](https://github.com/avdvplus/Builds), [p3i](https://github.com/pannal/CoreELEC) builds.
 - modify PlayerProcessInfo window
 - add button to OSD to trigger PlayerProcessInfo
 - add button to OSD to trigger PlayerDebug
