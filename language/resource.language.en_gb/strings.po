@@ -2697,3 +2697,39 @@ msgctxt "#32019"
 msgid "Primaries"
 msgstr ""
 
+msgctxt "#32020"
+msgid "HDMI output"
+msgstr ""
+
+msgctxt "#32021"
+msgid "VP mode"
+msgstr ""
+
+msgctxt "#32022"
+msgid "Detection"
+msgstr ""
+
+msgctxt "#32023"
+msgid "failed"
+msgstr ""
+
+msgctxt "#32024"
+msgid "skipped"
+msgstr ""
+
+msgctxt "#32025"
+msgid "detected"
+msgstr ""
+
+msgctxt "#32026"
+msgid "running"
+msgstr ""
+
+msgctxt "#32027"
+msgid "non-16:9"
+msgstr ""
+
+msgctxt "#32028"
+msgid "on"
+msgstr ""
+

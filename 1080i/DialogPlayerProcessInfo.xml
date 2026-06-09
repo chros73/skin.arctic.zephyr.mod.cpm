@@ -147,7 +147,7 @@
                     <width>760</width>
                     <itemgap>-31</itemgap>
 					<control type="label">
-						<label>[COLOR PanelWhite90]$LOCALIZE[32010]:[/COLOR] $INFO[Player.Process(video.source.hdr.type)]$VAR[DVInfoVar]</label>
+						<label>[COLOR PanelWhite90]$LOCALIZE[32010]:[/COLOR] $VAR[VideoSourceHDRTypeVar]$VAR[DVInfoVar]</label>
 						<font>Mini</font>
                         <textcolor>PanelWhite70</textcolor>
 					</control>
@@ -245,7 +245,7 @@
                         <control type="label">
                             <bottom>0</bottom>
                             <left>180</left>
-                            <label>[COLOR PanelWhite90]L5[/COLOR]     $INFO[Player.Process(video.dovi.l5.left.offset)]  $INFO[Player.Process(video.dovi.l5.right.offset)]  $INFO[Player.Process(video.dovi.l5.top.offset)]  $INFO[Player.Process(video.dovi.l5.bottom.offset)]  px</label>
+                            <label>[COLOR PanelWhite90]L5[/COLOR]     $INFO[Player.Process(video.dovi.l5.left.offset)]  $INFO[Player.Process(video.dovi.l5.right.offset)]  $INFO[Player.Process(video.dovi.l5.top.offset)]  $INFO[Player.Process(video.dovi.l5.bottom.offset)]  px $VAR[DVL5DetectedVar]</label>
                             <font>Mini</font>
                             <textcolor>PanelWhite70</textcolor>
                             <visible>String.IsEqual(Player.Process(video.dovi.rpu.present),1)</visible>
@@ -279,6 +279,18 @@
                             <label>$VAR[DVConversionInfoVar]</label>
                             <font>Mini</font>
                             <textcolor>PanelWhite70</textcolor>
+                            <visible>!String.IsEqual(Player.Process(video.source.dovi.profile),0)</visible>
+                        </control>
+                    </control>
+                    <control type="group">
+                        <height>31</height>
+                        <control type="label">
+                            <bottom>0</bottom>
+                            <left>442</left>
+                            <label>[COLOR PanelWhite90]$LOCALIZE[32021]:[/COLOR] $LOCALIZE[32028]</label>
+                            <font>Mini</font>
+                            <textcolor>PanelWhite70</textcolor>
+                            <visible>Integer.IsEqual(Player.Process(video.vpmode),1)</visible>
                         </control>
                     </control>
 					<control type="label">
@@ -363,7 +375,7 @@
                         <textcolor>PanelWhite70</textcolor>
                     </control>
                     <control type="label">
-                        <label>              $INFO[Player.Process(audiochannels)]</label>
+                        <label>              $VAR[AudioLayoutVar]</label>
                         <font>Mini</font>
                         <textcolor>PanelWhite70</textcolor>
                     </control>
@@ -424,10 +436,21 @@
                         <textcolor>PanelWhite70</textcolor>
                     </control>
 					<control type="label">
-						<label>[COLOR PanelWhite90]$LOCALIZE[32005]:[/COLOR] $INFO[Player.Process(amlogic.video.fps.info)]  $INFO[Player.Process(amlogic.video.fps.drop)]</label>
+						<label>[COLOR PanelWhite90]$LOCALIZE[32005]:[/COLOR] $INFO[Player.Process(amlogic.video.fps.info)] $INFO[Player.Process(amlogic.video.fps.drop)]</label>
 						<font>Mini</font>
                         <textcolor>PanelWhite70</textcolor>
 					</control>
+                    <control type="group">
+                        <height>31</height>
+                        <control type="label">
+                            <bottom>0</bottom>
+                            <left>310</left>
+                            <label>[COLOR PanelWhite90]$LOCALIZE[32020]:[/COLOR] $INFO[Player.Process(video.hdmi.output)]</label>
+                            <font>Mini</font>
+                            <textcolor>PanelWhite70</textcolor>
+                            <visible>!String.IsEmpty(Player.Process(video.hdmi.output))</visible>
+                        </control>
+                    </control>
                     <control type="label">
                         <label>[COLOR PanelWhite90]$LOCALIZE[32014] $LOCALIZE[32008]:[/COLOR] $INFO[Player.Process(video.queue.level)]% / $INFO[Player.Process(video.queue.data.level)]%</label>
                         <font>Mini</font>
@@ -565,10 +588,21 @@
                     <width>600</width>
                     <itemgap>-31</itemgap>
 					<control type="label">
-						<label>[COLOR PanelWhite90]$LOCALIZE[32005]:[/COLOR] $INFO[Player.Process(amlogic.video.fps.info)]  $INFO[Player.Process(amlogic.video.fps.drop)]</label>
+						<label>[COLOR PanelWhite90]$LOCALIZE[32005]:[/COLOR] $INFO[Player.Process(amlogic.video.fps.info)] $INFO[Player.Process(amlogic.video.fps.drop)]</label>
 						<font>Mini</font>
                         <textcolor>PanelWhite70</textcolor>
 					</control>
+                    <control type="group">
+                        <height>31</height>
+                        <control type="label">
+                            <bottom>0</bottom>
+                            <left>310</left>
+                            <label>[COLOR PanelWhite90]$LOCALIZE[32020]:[/COLOR] $INFO[Player.Process(video.hdmi.output)]</label>
+                            <font>Mini</font>
+                            <textcolor>PanelWhite70</textcolor>
+                            <visible>!String.IsEmpty(Player.Process(video.hdmi.output))</visible>
+                        </control>
+                    </control>
                     <control type="label">
                         <label>[COLOR PanelWhite90]$LOCALIZE[32014] $LOCALIZE[32008]:[/COLOR] $INFO[Player.Process(video.queue.level)]% / $INFO[Player.Process(video.queue.data.level)]%</label>
                         <font>Mini</font>

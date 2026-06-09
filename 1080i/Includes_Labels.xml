@@ -2032,6 +2032,12 @@
         <value>$INFO[ListItem.Property(Artist_Formed)]</value>
     </variable>
 
+	<variable name="VideoSourceHDRTypeVar">
+		<value condition="[Integer.IsEqual(Player.Process(video.source.hdr.type.raw),2) + Integer.IsEqual(Player.Process(video.source.additional.hdr.type.raw),3)] | [Integer.IsEqual(Player.Process(video.source.hdr.type.raw),3) + Integer.IsEqual(Player.Process(video.source.additional.hdr.type.raw),2)]">HDR10+ [COLOR PanelWhite80][B]|[/B][/COLOR] DoVi</value>
+		<value condition="String.IsEqual(Player.Process(video.source.hdr.type),Dolby Vision)">DoVi</value>
+		<value>$INFO[Player.Process(video.source.hdr.type)]</value>
+	</variable>
+
 	<variable name="DVELVar">
 		<value condition="String.Contains(Player.Process(video.dovi.el.type),minimum)"> [COLOR PanelWhite80][B][MEL][/B][/COLOR]</value>
 		<value condition="String.Contains(Player.Process(video.dovi.el.type),full)"> [COLOR PanelWhite80][B][FEL][/B][/COLOR]</value>
@@ -2044,12 +2050,32 @@
 		<value></value>
 	</variable>
 
+	<variable name="DVDualTrackVar">
+		<value condition="!String.IsEmpty(Player.Process(video.dovi.dual.track))"> $INFO[Player.Process(video.dovi.dual.track)]</value>
+		<value></value>
+	</variable>
+
 	<variable name="DVInfoVar">
-		<value condition="!String.IsEqual(Player.Process(video.source.dovi.profile),0)"> Profile $INFO[Player.Process(video.source.dovi.profile)].$INFO[Player.Process(video.source.dovi.bl.signal.compatibility)]$VAR[DVSourceELVar] $INFO[Player.Process(video.dovi.meta.version)] ($INFO[Player.Process(video.dovi.codec.string)])</value>
-		<value condition="String.Contains(Player.Process(video.source.hdr.type),dolby vision)"> Profile $INFO[Player.Process(video.dovi.profile)].$INFO[Player.Process(video.dovi.bl.signal.compatibility)]$VAR[DVELVar] $INFO[Player.Process(video.dovi.meta.version)] ($INFO[Player.Process(video.dovi.codec.string)])</value>
+		<value condition="!String.IsEqual(Player.Process(video.source.dovi.profile),0)"> Profile $INFO[Player.Process(video.source.dovi.profile)].$INFO[Player.Process(video.source.dovi.bl.signal.compatibility)]$VAR[DVDualTrackVar]$VAR[DVSourceELVar] $INFO[Player.Process(video.dovi.meta.version)] ($INFO[Player.Process(video.dovi.codec.string)])</value>
+		<value condition="String.Contains(Player.Process(video.source.hdr.type),dolby vision)"> Profile $INFO[Player.Process(video.dovi.profile)].$INFO[Player.Process(video.dovi.bl.signal.compatibility)]$VAR[DVDualTrackVar]$VAR[DVELVar] $INFO[Player.Process(video.dovi.meta.version)] ($INFO[Player.Process(video.dovi.codec.string)])</value>
         <value></value>
 	</variable>
-	
+
+    <variable name="DVL5DetectStateVar">
+		<value condition="Integer.IsEqual(Player.Process(video.dovi.l5.detect.state),0)">$LOCALIZE[32023]</value>
+		<value condition="Integer.IsEqual(Player.Process(video.dovi.l5.detect.state),1)">$LOCALIZE[32024] ($LOCALIZE[32027])</value>
+		<value condition="Integer.IsEqual(Player.Process(video.dovi.l5.detect.state),2)">$LOCALIZE[32024] (IMAX)</value>
+		<value condition="Integer.IsEqual(Player.Process(video.dovi.l5.detect.state),3)">$LOCALIZE[32025]</value>
+		<value condition="Integer.IsEqual(Player.Process(video.dovi.l5.detect.state),4)">$LOCALIZE[32024]</value>
+		<value condition="Integer.IsEqual(Player.Process(video.dovi.l5.detect.state),5)">$LOCALIZE[31467]</value>
+		<value condition="Integer.IsEqual(Player.Process(video.dovi.l5.detect.state),6)">$LOCALIZE[32026]</value>
+	</variable>
+
+    <variable name="DVL5DetectedVar">
+		<value condition="!String.IsEmpty(video.dovi.l5.detect.state) + !Integer.IsEqual(Player.Process(video.dovi.l5.detect.state),5)">      ($LOCALIZE[32022]: $VAR[DVL5DetectStateVar])</value>
+        <value></value>
+	</variable>
+
 	<variable name="DVConversionInfoVar">
 		<value condition="!String.IsEqual(Player.Process(video.source.dovi.profile),0)">[COLOR PanelWhite90]$LOCALIZE[32009]:[/COLOR] Profile $INFO[Player.Process(video.dovi.profile)].$INFO[Player.Process(video.dovi.bl.signal.compatibility)]$VAR[DVELVar]</value>
 		<value></value>
@@ -2098,6 +2124,22 @@
 		<value condition="Integer.IsEqual(VideoPlayer.AudioChannels,10)">9.1</value>
 		<value>$LOCALIZE[13205]</value>
 	</variable>
+
+    
+    <variable name="AudioLayoutVar">
+        <value condition="!String.Contains(Player.Process(audiochannels),RAW)">$INFO[Player.Process(audiochannels)]</value>
+        <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,1)">Mono</value>
+        <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,2)">FL, FR</value>
+        <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,3)">FL, FR, LFE</value>
+        <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,4)">FL, FR, BL, BR</value>
+        <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,5)">FL, FR, LFE, BL, BR</value>
+        <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,6)">FL, FR, FC, LFE, SL, SR</value>
+        <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,7)">FL, FR, FC, LFE, BC, SL, SR</value>
+        <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,8)">FL, FR, FC, LFE, BL, BR, SL, SR</value>
+        <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,9)">FL, FR, FC, LFE, BL, BR, SL, SR, FWL</value>
+        <value condition="Integer.IsEqual(VideoPlayer.AudioChannels,10)">FL, FR, FC, LFE, BL, BR, SL, SR, FWL, FWR</value>
+		<value>$LOCALIZE[13205]</value>
+    </variable>
 	
 	<variable name="AudioCodecVar">
 		<value condition="String.Contains(VideoPlayer.AudioCodec,dtshd_ma) | String.Contains(VideoPlayer.AudioCodec,dtsma)">DTS-HD MA</value>
@@ -2107,6 +2149,7 @@
 		<value condition="String.Contains(VideoPlayer.AudioCodec,truehd)">Dolby TrueHD</value>
 		<value condition="String.Contains(VideoPlayer.AudioCodec,eac3)">Dolby Digital+</value>
 		<value condition="String.Contains(VideoPlayer.AudioCodec,ac3) | String.Contains(VideoPlayer.AudioCodec,dolbydigital)">Dolby Digital</value>
+		<value condition="String.Contains(VideoPlayer.AudioCodec,he_aac)">HE-AAC</value>
 		<value condition="String.Contains(VideoPlayer.AudioCodec,aac)">AAC</value>
 		<value condition="String.Contains(VideoPlayer.AudioCodec,aif)">AIFF</value>
 		<value condition="String.Contains(VideoPlayer.AudioCodec,alac)">ALAC</value>
@@ -2125,6 +2168,6 @@
 		<value condition="String.Contains(VideoPlayer.AudioCodec,wav)">WAV</value>
 		<value condition="String.Contains(VideoPlayer.AudioCodec,wmapro)">WMA Pro</value>
 		<value condition="String.Contains(VideoPlayer.AudioCodec,wma)">WMA</value>
-		<value>$LOCALIZE[13205]</value>
+		<value>[UPPERCASE]$INFO[VideoPlayer.AudioCodec][/UPPERCASE]</value>
 	</variable>
 </includes>
